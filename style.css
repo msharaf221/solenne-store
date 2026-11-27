@@ -288,3 +288,5 @@ body.f-open .fov{opacity:1;pointer-events:auto}
 .menu-open .menu a:nth-child(5){transition-delay:.53s}
 body.menu-open.f-open .fp{display:none}
 .allp .cta{border-color:var(--ink)}
+
+.cta:disabled{opacity:.45;pointer-events:none}
