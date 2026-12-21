@@ -8,21 +8,9 @@ const COL0=null;
 const first=p=>p.img[COL0]||Object.values(p.img)[0];
 const imgOf=(p,c)=>p.img[c]||first(p);
 
-/* preloader: same 1.7s intro, but start it at DOM ready instead of waiting for the full load event */
+/* preloader */
 const lift=()=>document.body.classList.remove('loading');
-const liftSoon=()=>setTimeout(lift,RM?0:1700);
-if(document.readyState==='complete')liftSoon();else addEventListener('DOMContentLoaded',liftSoon,{once:true});
-setTimeout(lift,3000);
-
-/* film: fetch the video only when it is close to the viewport */
-const fv=$('#filmV');
-if(fv&&fv.dataset.src){
- const loadFilm=()=>{if(fv.dataset.loaded)return;fv.dataset.loaded='1';
-  const s=document.createElement('source');s.src=fv.dataset.src;s.type='video/mp4';fv.appendChild(s);
-  fv.load();const p=fv.play();if(p&&p.catch)p.catch(()=>{});};
- if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){loadFilm();io.disconnect();}})},{rootMargin:'400px'});io.observe(fv);}
- else{addEventListener('load',loadFilm,{once:true});}
-}
+addEventListener('load',()=>setTimeout(lift,RM?0:1700));setTimeout(lift,4500);
 
 /* demo flags */
 if(cfg.demo){$('#demoBar').hidden=false;$('#footDemo').textContent='نسخة تجريبية: المنتجات والأسعار والصور للعرض فقط.'}
