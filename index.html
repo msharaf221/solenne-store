@@ -9,7 +9,7 @@
 <meta property="og:title" content="Solenne"><meta property="og:image" content="img/hero.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width:760px)"><link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:759px)">
+<link rel="preload" as="image" href="img/hero-m.webp" media="(max-width:759px)"><link rel="preload" as="image" href="img/hero.webp" media="(min-width:760px)">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="loading">
@@ -35,7 +35,7 @@
 
 <main>
 <section class="hero" id="hero">
-  <div class="hero-img"><img class="d" src="img/hero.webp" alt="حذاء سويد مضفر على درج حجري" fetchpriority="high"><img class="m" src="img/hero-m.webp" alt="حذاء سويد مضفر على درج حجري"></div>
+  <div class="hero-img"><picture><source media="(max-width:759px)" srcset="img/hero-m.webp"><img class="d" src="img/hero.webp" alt="حذاء سويد مضفر على درج حجري" fetchpriority="high"></picture></div>
   <div class="hero-shade"></div>
   <div class="hero-txt">
     <p class="kicker mask"><span>أحذية نسائية · صنع في مصر</span></p>
@@ -90,7 +90,7 @@
 </section>
 
 <section class="film" id="film">
-  <video id="filmV" muted loop playsinline preload="none" poster="media/film-poster.jpg" data-src="media/film.mp4"></video>
+  <video id="filmV" muted loop playsinline preload="none" poster="media/film-poster.webp" data-src="media/film.mp4"></video>
   <div class="film-shade"></div>
   <div class="film-txt"><p class="eyebrow" data-r>Solenne</p><h2 data-r>راحة. هدوء. أناقة.</h2></div>
 </section>
